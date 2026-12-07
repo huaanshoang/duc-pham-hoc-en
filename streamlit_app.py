@@ -90,17 +90,20 @@ init_state()
 def check_password() -> bool:
     if st.session_state.auth:
         return True
-    st.header("🎧 Tự học tiếng Anh từ YT & AI")
+
+    st.markdown(
+        '<p style="font-weight: 800; font-size: 30px; ">Tự học tiếng Anh qua YT & AI</p>',
+        unsafe_allow_html=True
+    )
+
     expected = st.secrets.get("APP_PASSWORD", "")
     if not expected:
         st.error("Chưa đặt APP_PASSWORD trong Secrets của Streamlit.")
         return False
-    pw = st.text_input("Nhập mật mã để tiếp tục", type="password")
-    st.write(':red[Để học tiếng Anh sau khi qua mật mã và vào sidebar:  ]', ":blue[*Bước 1: Tích chọn 1 kênh.  ]", 
-        ":green[*Bước 2: Chọn 1 mục trong menu Chọn playlist.  ]", ":blue[*Bước 3: Click nút Tìm video.  ]", 
-        ":green[*Bước 4: Tích chọn 1 bài thì sẽ hiển thị video trong khung.  ]"  )
-        
-    if st.button("Vào"):
+
+    pw = st.text_input(":red[***Nhập mật mã để tiếp tục***]", type="password")
+
+    if st.button("Vào", type="primary"):
         if hmac.compare_digest(pw.encode(), expected.encode()):
             st.session_state.auth = True
             st.rerun()
@@ -982,7 +985,7 @@ def sidebar():
         [
             {
                 "Chọn": c["id"] == sel_id,
-                "Tên kênh": str(j)+". "+c["name"],
+                "Tên kênh": str(j+1)+". "+c["name"],
                 "Id của kênh": c["id"],
                 "Xóa": c["id"] in del_ids,
             }
@@ -1421,12 +1424,25 @@ def tab_ask_groq(vid, title):
 def main_screen():
     vid = st.session_state.get("picked_vid")
     if not vid:
-        st.title("🎧 Tự học tiếng Anh từ Shorts")
-        st.info(
-            "👈 Mở thanh bên: chọn kênh → bấm **Tìm video** → chọn một bài. "
-            "(Trên iPhone, bấm mũi tên ở góc trên bên trái để mở thanh bên.)"
+        #st.title("🎧 Tự học tiếng Anh từ Shorts")
+        #st.info(
+        #    "👈 Mở thanh bên: chọn kênh → bấm **Tìm video** → chọn một bài. "
+        #    "(Trên iPhone, bấm mũi tên ở góc trên bên trái để mở thanh bên.)"
+        #)
+        #return
+
+        st.markdown(
+            '<p style="font-weight: 800; font-size: 30px; ">🎧 Tự học tiếng Anh qua YT & AI</p>',
+            unsafe_allow_html=True
         )
+
+        st.write("👈 :red[Mở thanh bên vào Kênh học tiếng Anh:]")
+        st.write(":blue[- Bước 1: Tích chọn một kênh trong bảng] :red[Chọn Tên kênh]")
+        st.write(":green[- Bước 2: Đến] :red[Chọn playlist], :green[chọn một mục trong menu]")
+        st.write(":blue[- Bước 3: Click nút] :red[Tìm video]")
+        st.write(":green[- Bước 4: Tích chọn 1 bài trong bảng] :red[Chọn một bài] :green[thì sẽ hiển thị video trong khung màn hình chính.]")
         return
+
 
     title = next((v["title"] for v in st.session_state.videos if v["id"] == vid), vid)
     kind = st.session_state.videos_kind
