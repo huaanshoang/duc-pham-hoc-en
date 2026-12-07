@@ -90,12 +90,16 @@ init_state()
 def check_password() -> bool:
     if st.session_state.auth:
         return True
-    st.title("🎧 Tự học tiếng Anh từ Youtube")
+    st.header("🎧 Tự học tiếng Anh từ YT & AI")
     expected = st.secrets.get("APP_PASSWORD", "")
     if not expected:
         st.error("Chưa đặt APP_PASSWORD trong Secrets của Streamlit.")
         return False
     pw = st.text_input("Nhập mật mã để tiếp tục", type="password")
+    st.write(':red[Để học tiếng Anh sau khi qua mật mã và vào sidebar:  ]', ":blue[*Bước 1: Tích chọn 1 kênh.  ]", 
+        ":green[*Bước 2: Chọn 1 mục trong menu Chọn playlist.  ]", ":blue[*Bước 3: Click nút Tìm video.  ]", 
+        ":green[*Bước 4: Tích chọn 1 bài thì sẽ hiển thị video trong khung.  ]"  )
+        
     if st.button("Vào"):
         if hmac.compare_digest(pw.encode(), expected.encode()):
             st.session_state.auth = True
